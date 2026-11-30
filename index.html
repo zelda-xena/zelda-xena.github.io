@@ -287,6 +287,22 @@
                 });
 
                 alphabetizeChecklist();
+            } else {
+                const checklist = document.querySelector(".checklist-container");
+
+                defaultPastries.forEach(name => {
+                    const label = document.createElement("label");
+
+                    label.className = "checkbox-item";
+                    label.innerHTML = `<button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
+                                        <input type="checkbox" name="options" onchange="saveData()">
+                                        <span> ${name} </span>`;
+                    
+                    checklist.appendChild(label);
+                });
+
+                alphabetizeChecklist();
+                saveData();
             }
 
             // load table
@@ -298,6 +314,13 @@
                 table.forEach(item => {
                     createRowElement(item.name, item.qty);
                 });
+            } else {
+                // first time page loads, add default pastries
+                defaultPastries.forEach(pastry => {
+                    createRowElement(pastry, "");
+                });
+
+                saveData();
             }
         }
     </script>
