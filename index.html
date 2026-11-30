@@ -32,12 +32,12 @@
                     <label class="checkbox-item"> 
                         <button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
                         <input type="checkbox" name="options" value="3" onchange="saveData()"> 
-                        <span> Everything Bagel </span>
+                        <span> Chocolate Hazelnut Croissant </span>
                     </label>
                     <label class="checkbox-item"> 
                         <button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
                         <input type="checkbox" name="options" value="4" onchange="saveData()"> 
-                        <span> Hazelnut Chocolate Croissant </span>
+                        <span>  Everything Bagel </span>
                     </label>
                     <label class="checkbox-item">
                         <button class="deletelist-btn" onclick="deletePastryList(this)"> X </button> 
@@ -77,34 +77,14 @@
     </body>
 
     <script>
+        const defaultPastries = ["Butter Croissant", "Chocolate Hazelnut Croissant", "Cinnamon Raisin Bagel",
+                                "Everything Bagel", "Plain Bagel", "Vegan Croissant"];
+
         // set to today's date
         document.getElementById("current-date").valueAsDate = new Date();
         
         // load saved table on page load
         document.addEventListener("DOMContentLoaded", loadData, alphabetizeChecklist);
-
-        // add new pastry to check list
-        function addPastryList() {
-            const listInput = document.getElementById("pastryList");
-            const pastryName = formatCheckList(listInput.value.trim());
-
-            if(pastryName === "") {
-                alert("Please Enter Pastry!");
-                return;
-            }
-
-            const checklist = document.querySelector(".checklist-container");
-            const label = document.createElement("label");
-
-            label.className = "checkbox-item";
-            label.innerHTML = `<button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
-                            <input type="checkbox" name="options"> 
-                            <span> ${pastryName} </span>`;
-            checklist.appendChild(label);
-            alphabetizeChecklist();
-            saveData();
-            listInput.value = ""; // clears input field
-        }
 
         // helper function to format the pastry title
         function formatCheckList(name) {
@@ -129,10 +109,48 @@
             items.forEach(item => checklist.appendChild(item));
         }
 
+        // add new pastry to check list
+        function addPastryList() {
+            const listInput = document.getElementById("pastryList");
+            const pastryName = formatCheckList(listInput.value.trim());
+
+            if(pastryName === "") {
+                alert("Please Enter Pastry!");
+                return;
+            }
+
+            const checklist = document.querySelector(".checklist-container");
+            const label = document.createElement("label");
+
+            label.className = "checkbox-item";
+            label.innerHTML = `<button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
+                            <input type="checkbox" name="options"> 
+                            <span> ${pastryName} </span>`;
+            checklist.appendChild(label);
+            alphabetizeChecklist();
+            saveData();
+            listInput.value = ""; // clears input field
+        }
+
         // delete pastry from checklist
         function deletePastryList(button) {
             button.parentElement.remove();
             saveData();
+        }
+
+        // helper function to build on DOM rows
+        function createRowElement(name, qty) {
+            const tableBody = document.getElementById("tableBody");
+            const row = document.createElement("tr");
+
+            row.innerHTML = `<td>
+                               <button class="delete-btn" onclick="deletePastryRow(this)"> X </button>
+                            </td>
+                            <td class="pastry-name-cell"> ${name} </td>
+                            <td>
+                                <input type="number" class="qty-input" min="0" value="${qty}" onchange="saveData()">
+                            </td>`;
+            tableBody.appendChild(row);
         }
 
         // add new pastry to table
@@ -151,76 +169,10 @@
             saveData();
         }
 
-        // helper function to build on DOM rows
-        function createRowElement(name, qty) {
-            const tableBody = document.getElementById("tableBody");
-            const row = document.createElement("tr");
-
-            row.innerHTML = `<td>
-                                <button class="delete-btn" onclick="deletePastryRow(this)"> X </button>
-                            </td>
-                            <td class="pastry-name-cell"> ${name} </td>
-                            <td>
-                                <input type="number" class="qty-input" min="0" value="${qty}" onchange="saveData()">
-                            </td>`;
-            tableBody.appendChild(row);
-        }
-
         // delete pastry from table
         function deletePastryRow(button) {
             button.closest("tr").remove();
             saveData();
-        }
-
-        // collects current page data and saves to local storage
-        function saveData() {
-            // save checklist data
-            const checklistData = [];
-            document.querySelectorAll(".checklist-container .checkbox-item").forEach(item => {
-                const name = item.querySelector("span").textContent.trim();
-                const checked = item.querySelector("input[type='checkbox']").checked;
-                checklistData.push({name, checked});
-            });
-            localStorage.setItem("pastryListData", JSON.stringify(checklistData));
-        
-            // save table data
-            const tableData = [];
-            document.querySelectorAll("#tableBody tr").forEach(row => {
-                const name = row.querySelector(".pastry-name-cell").textContent.trim();
-                const qty = row.querySelector(".qty-input").value;
-                tableData.push({name, qty});
-            });
-            localStorage.setItem("pastryCountData", JSON.stringify(tableData));
-        }
-
-        // reads page data and rebuilds on page load
-        function loadData() {
-            // load checklist
-            const savedChecklist = localStorage.getItem("pastryListData");
-            if(savedChecklist) {
-                const checklist = document.querySelector(".checklist-container");
-                // clear default checklist
-                checklist.innerHTML = "";
-                JSON.parse(savedChecklist).forEach(item => {
-                    const label = document.createElement("label");
-                    label.className = "checkbox-item";
-                    label.innerHTML = `<button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
-                                    <input type="checkbox" name="options" ${item.checked ? "checked" : ""} onchange="saveData()"> 
-                                    <span> ${item.name} </span>`;
-                    checklist.appendChild(label);
-                });
-
-                alphabetizeChecklist();
-            }
-
-            // load table
-            const savedTable = localStorage.getItem("pastryCountData");
-            if(savedTable) {
-                const table = JSON.parse(savedTable);
-                table.forEach(item => {
-                    createRowElement(item.name, item.qty);
-                });
-            }
         }
 
         // download table as PDF
@@ -284,6 +236,69 @@
             const tableBody = document.getElementById("tableBody");
             tableBody.innerHTML = "";
             saveData();
+        }
+
+        // collects current page data and saves to local storage
+        function saveData() {
+            // save checklist data
+            const checklistData = [];
+
+            document.querySelectorAll(".checklist-container .checkbox-item").forEach(item => {
+                const name = item.querySelector("span").textContent.trim();
+                const checked = item.querySelector("input[type='checkbox']").checked;
+
+                checklistData.push({name, checked});
+            });
+
+            localStorage.setItem("pastryListData", JSON.stringify(checklistData));
+        
+            // save table data
+            const tableData = [];
+
+            document.querySelectorAll("#tableBody tr").forEach(row => {
+                const name = row.querySelector(".pastry-name-cell").textContent.trim();
+                const qty = row.querySelector(".qty-input").value;
+
+                tableData.push({name, qty});
+            });
+
+            localStorage.setItem("pastryCountData", JSON.stringify(tableData));
+        }
+
+        // reads page data and rebuilds on page load
+        function loadData() {
+            // load checklist
+            const savedChecklist = localStorage.getItem("pastryListData");
+
+            if(savedChecklist) {
+                const checklist = document.querySelector(".checklist-container");
+
+                // clear default checklist
+                checklist.innerHTML = "";
+                JSON.parse(savedChecklist).forEach(item => {
+                    const label = document.createElement("label");
+
+                    label.className = "checkbox-item";
+                    label.innerHTML = `<button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
+                                    <input type="checkbox" name="options" ${item.checked ? "checked" : ""} onchange="saveData()"> 
+                                    <span> ${item.name} </span>`;
+
+                    checklist.appendChild(label);
+                });
+
+                alphabetizeChecklist();
+            }
+
+            // load table
+            const savedTable = localStorage.getItem("pastryCountData");
+
+            if(savedTable) {
+                const table = JSON.parse(savedTable);
+
+                table.forEach(item => {
+                    createRowElement(item.name, item.qty);
+                });
+            }
         }
     </script>
 </html>
