@@ -22,32 +22,7 @@
                     <label class="checkbox-item"> 
                         <button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
                         <input type="checkbox" name="options" value="1" onchange="saveData()"> 
-                        <span> Butter Croissant </span>
-                    </label>
-                    <label class="checkbox-item"> 
-                        <button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
-                        <input type="checkbox" name="options" value="2" onchange="saveData()"> 
-                        <span> Cinnamon Raisin Bagel </span>
-                    </label>
-                    <label class="checkbox-item"> 
-                        <button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
-                        <input type="checkbox" name="options" value="3" onchange="saveData()"> 
-                        <span> Chocolate Hazelnut Croissant </span>
-                    </label>
-                    <label class="checkbox-item"> 
-                        <button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
-                        <input type="checkbox" name="options" value="4" onchange="saveData()"> 
-                        <span>  Everything Bagel </span>
-                    </label>
-                    <label class="checkbox-item">
-                        <button class="deletelist-btn" onclick="deletePastryList(this)"> X </button> 
-                        <input type="checkbox" name="options" value="5" onchange="saveData()"> 
-                        <span> Plain Bagel </span>
-                    </label>
-                    <label class="checkbox-item"> 
-                        <button class="deletelist-btn" onclick="deletePastryList(this)"> X </button>
-                        <input type="checkbox" name="options" value="6" onchange="saveData()"> 
-                        <span> Vegan Croissant </span>
+                        <span> </span>
                     </label>
                 </div>
             </div>
@@ -84,7 +59,7 @@
         document.getElementById("current-date").valueAsDate = new Date();
         
         // load saved table on page load
-        document.addEventListener("DOMContentLoaded", loadData, alphabetizeChecklist);
+        document.addEventListener("DOMContentLoaded", loadData);
 
         // helper function to format the pastry title
         function formatCheckList(name) {
