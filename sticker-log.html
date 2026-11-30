@@ -43,6 +43,8 @@
     </body>
 
     <script>
+        const defaultStickers = ["Eye See Sunshine", "Go Green", "Grapeful", "Hydro Coco", "Liver Lover", "Rejuvenate"];
+
         // set to today's date
         document.getElementById("current-date").valueAsDate = new Date();
         
@@ -195,6 +197,7 @@
         function loadData() {
             // load table
             const savedTable = localStorage.getItem("stickerCountData");
+            const existingSticker = new Set();
 
             if(savedTable) {
                 const table = JSON.parse(savedTable);
@@ -202,9 +205,16 @@
                 table.forEach(item => {
                     createRowElement(item.name, item.usedQty, item.unusedQty);
                 });
-
-                alphabetizeTable(1);
             }
+
+            defaultStickers.forEach(sticker => {
+                if(!existingSticker.has(sticker)) {
+                    createRowElement(sticker, "", "");
+                }
+            });
+
+            alphabetizeTable(1);
+            saveData();
         }
     </script>
 </html>

@@ -43,6 +43,11 @@
     </body>
 
     <script>
+        const defaultSyrups = ["Agave", "Banana", "Brown Sugar Cinnamon", "Cane Sugar", "Caramel", "Cookie Butter", "Hazelnut",
+                        "Honey Jasmine", "Lavender", "Pistachio", "Spiced Brown Sugar", "Sugar-Free Caramel", 
+                        "Sugar-Free Vanilla", "Toasted Marshmallow", "Vanilla", "Watermelon", "Caramel Sauce", 
+                        "Mocha Sauce", "White Mocha Sauce"];
+
         // set to today's date
         document.getElementById("current-date").valueAsDate = new Date();
         
@@ -195,16 +200,25 @@
         function loadData() {
             // load data
             const savedTable = localStorage.getItem("syrupCountData");
+            const existingSyrups = new Set();
 
             if(savedTable) {
                 const table = JSON.parse(savedTable);
 
                 table.forEach(item => {
                     createRowElement(item.name, item.openQty, item.unopenQty);
+                    existingSyrups.add(item.name);
                 });
-
-                alphabetizeTable(1);
             }
+
+            defaultSyrups.forEach(syrup => {
+                if(!existingSyrups.has(syrup)) {
+                    createRowElement(syrup, "", "");
+                }
+            });
+
+            alphabetizeTable(1);
+            saveData();
         }
     </script>
 </html>
