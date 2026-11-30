@@ -289,14 +289,7 @@
                 table.forEach(item => {
                     createRowElement(item.name, item.qty);
                 });
-            } else {
-                // first time page loads, add default pastries
-                defaultPastries.forEach(pastry => {
-                    createRowElement(pastry, "");
-                });
-
-                saveData();
-            }
+            } 
         }
     </script>
 </html>
