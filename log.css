@@ -72,6 +72,17 @@ body {
     font-size: 20px;
     }
 
+.toggle-btn {
+    border-radius: 3px;
+    border: none;
+    color: white;
+    background-color: #006400;
+    width: 125px;
+    height: 30px;
+    font-weight: bold;
+    font-size: 15px;
+    }
+
 .download-btn {
     border-radius: 3px;
     border: none;
