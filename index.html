@@ -282,14 +282,22 @@
             
             // load table data
             const savedTable = localStorage.getItem("pastryCountData");
+            const existingPastries = new Set();
 
             if(savedTable) {
                 const table = JSON.parse(savedTable);
 
                 table.forEach(item => {
                     createRowElement(item.name, item.qty);
+                    existingPastries.add(item.name);
                 });
             }
+
+            defaultPastries.forEach(pastry => {
+                if(!existingPastries.has(pastry)) {
+                    createRowElement(pastry, "");
+                }
+            });
         }
     </script>
 </html>

@@ -197,24 +197,22 @@
         function loadData() {
             // load table
             const savedTable = localStorage.getItem("stickerCountData");
-            const existingSticker = new Set();
+            const existingPastries = new Set();
 
             if(savedTable) {
                 const table = JSON.parse(savedTable);
                 
                 table.forEach(item => {
                     createRowElement(item.name, item.usedQty, item.unusedQty);
+                    existingPastries.add(item.name);
                 });
             }
 
-            defaultStickers.forEach(sticker => {
-                if(!existingSticker.has(sticker)) {
-                    createRowElement(sticker, "", "");
+            defaultPastries.forEach(pastry => {
+                if(!existingPastries.has(pastry)) {
+                    createRowElement(pastry, "", "");
                 }
             });
-
-            alphabetizeTable(1);
-            saveData();
         }
     </script>
 </html>
